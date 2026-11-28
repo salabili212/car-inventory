@@ -12,6 +12,7 @@ public class UserInterface {
     public void display() {
         this.dealership = init();
         int userInput;
+        Scanner scanner = new Scanner(System.in);
         do {
 
             String mainMenu = "1 - Find vehicles within a price range\n" +
@@ -24,23 +25,24 @@ public class UserInterface {
                     "8 - Add a vehicle\n" +
                     "9 - Remove a vehicle\n" +
                     "99 - Quit";
+            System.out.println(mainMenu);
             userInput = getUserInputForMenu(new Scanner(System.in));
 
-        } while (userInput != 99);
+            switch (userInput) {
+                case 1 -> processGetVehicleByPrice(scanner, this.dealership);
+                case 2 -> processGetVehicleByMakeModel(scanner, this.dealership);
+                case 3 -> processGetVehicleByYear(scanner, this.dealership);
+                case 4 -> processGetVehicleByColor(scanner, this.dealership);
+                case 5 -> processGetVehicleByMileage(scanner, this.dealership);
+                case 6 -> processGetVehicleByType(scanner, this.dealership);
+                case 7 -> processGetAllVehicle(this.dealership);
+                case 8 -> processAddVehicle(scanner, this.dealership);
+                case 9 -> processRemoveVehicle(scanner, this.dealership);
+                case 99 -> System.exit(0);
+                default -> System.out.println("Invalid option.");
+            }
 
-        switch (userInput) {
-            case 1 -> processGetVehicleByPrice(new Scanner(System.in), this.dealership);
-            case 2 -> processGetVehicleByMakeModel(new Scanner(System.in), this.dealership);
-            case 3 -> processGetVehicleByYear(new Scanner(System.in), this.dealership);
-            case 4 -> processGetVehicleByColor(new Scanner(System.in), this.dealership);
-            case 5 -> processGetVehicleByMileage(new Scanner(System.in), this.dealership);
-            case 6 -> processGetVehicleByType(new Scanner(System.in), this.dealership);
-            case 7 -> processGetAllVehicle(this.dealership);
-            case 8 -> processAddVehicle(new Scanner(System.in), this.dealership);
-            case 9 -> processRemoveVehicle(new Scanner(System.in), this.dealership);
-            case 99 -> System.exit(0);
-            default -> System.out.println("Invalid option.");
-        }
+        } while (userInput != 99);
     }
 
 
@@ -256,7 +258,12 @@ public class UserInterface {
     private Dealership init() {
         dealershipFileManager = new DealershipFileManager();
         Dealership dealership;
+
         dealership = dealershipFileManager.getDealership();
+        if(this.dealership == null){
+            System.out.println("Could not load the dealership...");
+            return null;
+        }
 
         return dealership;
     }
@@ -267,6 +274,7 @@ public class UserInterface {
         do {
             try {
                 userInput = scanner.nextInt();
+                scanner.nextLine();
                 if ((userInput > 0 && userInput < 10) || userInput == 99) {
                     correctInput = true;
                 } else {
