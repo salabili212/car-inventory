@@ -155,7 +155,7 @@ public class UserInterface {
         ArrayList<Vehicle> vehicles = new ArrayList<>();
         do {
             try {
-                System.out.println("Maximum: ");
+                System.out.println("Vehicle Type: ");
                 String vehicleType = scanner.nextLine();
 
                 vehicles = dealership.getVehicleByType(vehicleType);
@@ -193,11 +193,10 @@ public class UserInterface {
                 vehicle = new Vehicle(vin,year,make,model,vehicleType,color,odometer,price);
                 dealership.addVehicle(vehicle);
 
-                System.out.println("Press Enter to stop adding, or press any other character to continue adding another vehicle.");
-                String checkContinueAdding = scanner.nextLine().trim();
-                if (checkContinueAdding.isEmpty()){
-                    stopTakingInput = true;
-                }
+
+
+                stopTakingInput = true;
+
 
             } catch (InputMismatchException i) {
                 System.out.println("Invalid Input.. please make sure of the input type.:).");
@@ -224,11 +223,7 @@ public class UserInterface {
                 vehicle = new Vehicle(vin,year,make,model,vehicleType,color,odometer,price);
                 dealership.removeVehicle(vehicle);
 
-                System.out.println("Press Enter to stop adding, or press any other character to continue removing another vehicle.");
-                String checkContinueRemoving = scanner.nextLine().trim();
-                if (checkContinueRemoving.isEmpty()){
-                    stopTakingInput = true;
-                }
+                stopTakingInput = true;
 
             } catch (InputMismatchException i) {
                 System.out.println("Invalid Input.. please make sure of the input type.:).");
@@ -260,7 +255,7 @@ public class UserInterface {
         Dealership dealership;
 
         dealership = dealershipFileManager.getDealership();
-        if(this.dealership == null){
+        if(dealership == null){
             System.out.println("Could not load the dealership...");
             return null;
         }

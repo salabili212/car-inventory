@@ -6,6 +6,7 @@ import java.util.ArrayList;
 public class DealershipFileManager {
     private String dealershipsFilePath = "src/main/resources/inventory.csv";
 
+
     public Dealership getDealership(){
         Dealership dealership = null;
         Vehicle vehicle;
@@ -39,6 +40,7 @@ public class DealershipFileManager {
 
             }
             bufferedReader.close();
+
 
         }catch (Exception e){
             System.out.println("Please check the dealershipsFilePath" + e);
