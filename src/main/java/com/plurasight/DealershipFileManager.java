@@ -50,6 +50,29 @@ public class DealershipFileManager {
     }
 
     public void saveDealership(Dealership dealership){
+        ArrayList<Vehicle> vehicles;
+
+        try{
+            BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(this.dealershipsFilePath));
+            String dealershipInfo = dealership.getName() + "|" + dealership.getAddress() + "|" + dealership.getPhone();
+            bufferedWriter.write(dealershipInfo);
+            bufferedWriter.newLine();
+            String vehicleInfo;
+            vehicles = dealership.getAllVehicles();
+            for (Vehicle v: vehicles){
+                vehicleInfo = v.getVin() + "|" + v.getYear() + "|" + v.getMake() + "|" + v.getModel() + "|" +
+                        v.getVehicleType() + "|" + v.getColor() + "|" + v.getOdometer() + "|" + v.getPrice();
+                bufferedWriter.write(vehicleInfo);
+                bufferedWriter.newLine();
+
+            }
+            bufferedWriter.close();
+
+
+
+        }catch (Exception e){
+            System.out.println("Could not save the dealership: " + e.getMessage());
+        }
 
     }
 

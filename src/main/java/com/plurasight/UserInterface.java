@@ -38,7 +38,7 @@ public class UserInterface {
                 case 7 -> processGetAllVehicle(this.dealership);
                 case 8 -> processAddVehicle(scanner, this.dealership);
                 case 9 -> processRemoveVehicle(scanner, this.dealership);
-                case 99 -> System.exit(0);
+                case 99 -> closeSystem(this.dealership);
                 default -> System.out.println("Invalid option.");
             }
 
@@ -283,5 +283,11 @@ public class UserInterface {
         return userInput;
 
 
+    }
+
+    public void closeSystem(Dealership dealership){
+        DealershipFileManager dealer = new DealershipFileManager();
+        dealer.saveDealership(dealership);
+        System.exit(0);
     }
 }
